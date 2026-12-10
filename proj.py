@@ -19,7 +19,8 @@ class Graph():
         self.al[y].sort()
 
     def check(self):
-        return("NO" if (self.al == None or self.al == []) else "YES")
+        #return("NO" if (self.al == None or self.al == []) else "YES")
+        return "YES" if len(self.khan()) == self.v else "NO"
 
     def khan(self):
         R = []
