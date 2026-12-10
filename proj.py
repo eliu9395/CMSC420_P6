@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from collections import deque
+
 class Graph():
     def __init__(self,
                  v : int):
@@ -13,11 +15,30 @@ class Graph():
         print(self.al)
 
     def addEdge(self,x,y):
-        dummy = True
+        self.al[y].append(x)
+        self.al[y].sort()
 
     def check(self):
-        return('EITHER YES OR NO DEPENDING')
+        return("NO" if (self.al == None or self.al == []) else "YES")
 
     def khan(self):
         R = []
+        indegree = [0] * self.v
+        queue = deque()
+
+        for i in range(self.v):
+            for j in self.al[i]:
+                indegree[j] += 1
+
+        for i in range(self.v):
+            if indegree[i] == 0:
+                queue.append(i)
+
+        while queue:
+            top = queue.popleft()
+            R.append(top)
+            for next_node in self.al[top]:
+                indegree[next_node] -= 1
+                if indegree[next_node] == 0:
+                    queue.append(next_node)
         return(R)

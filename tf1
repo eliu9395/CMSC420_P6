@@ -1,0 +1,9 @@
+initialize,1
+dump
+initialize,2
+dump
+initialize,3
+edge,2,1
+edge,2,0
+edge,1,0
+dump
