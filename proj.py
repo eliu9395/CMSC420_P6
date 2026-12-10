@@ -38,7 +38,7 @@ class Graph():
         while queue:
             top = queue.popleft()
             R.append(top)
-            for next_node in self.al[top]:
+            for next_node in reversed(self.al[top]):
                 indegree[next_node] -= 1
                 if indegree[next_node] == 0:
                     queue.append(next_node)
